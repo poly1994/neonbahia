@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0b0614">
+<title>Neón Bahía</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+<link rel="preload" href="img/keyart.webp" as="image">
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="fade"></div>
+
+<div id="hud" class="hidden">
+  <div id="tl"><div id="money">$0</div><div id="stars"></div></div>
+  <div id="tc"><div id="raceInfo"></div></div>
+  <div id="tr"><canvas id="mini" width="240" height="240"></canvas><button id="pauseBtn" aria-label="pausa">II</button></div>
+  <div id="speedo"><div id="kmh">0</div><div class="unit">km/h</div><div id="nbar"><i></i></div></div>
+  <div id="msg"></div><div id="toast"></div><div id="nitroFx"></div>
+</div>
+
+<div id="touch" class="hidden">
+  <button id="bL" class="tb">◀</button><button id="bR" class="tb">▶</button>
+  <button id="bBrake" class="tb">FRENO</button><button id="bGas" class="tb">GAS</button><button id="bNitro" class="tb">NITRO</button>
+</div>
+
+<div id="title" class="screen">
+  <img id="key" src="img/keyart.webp" alt="">
+  <div class="shade"></div>
+  <div class="tcol">
+    <div class="logo"><span class="l1">NEÓN</span><span class="l2">BAHÍA</span></div>
+    <div id="sub" class="sub"></div>
+    <button id="playBtn" class="btn big"></button>
+    <div class="row"><button id="garBtn" class="btn"></button><button id="setBtn" class="btn"></button><button id="langBtn" class="btn ghost"></button></div>
+    <div id="titleMoney" class="tmoney"></div>
+    <div id="adults" class="small"></div>
+  </div>
+</div>
+
+<div id="modes" class="screen panel hidden">
+  <div class="phead"><button class="btn ghost backBtn"></button><h2 id="racesH"></h2></div>
+  <div id="raceList" class="cards"></div>
+  <div class="cards"><div id="freeCard" class="card wide"></div><div id="chaseCard" class="card wide"></div></div>
+</div>
+
+<div id="garage" class="screen hidden">
+  <div class="phead"><button class="btn ghost backBtn"></button><h2 id="garH"></h2><div id="garMoney" class="tmoney"></div></div>
+  <div id="carList"></div>
+  <div id="carInfo">
+    <div id="carName"></div><div id="carStats"></div>
+    <div id="paintH" class="lbl"></div><div id="swatches"></div>
+    <div id="finishes"></div>
+    <div class="row gbtns"><button id="buyBtn" class="btn big"></button><button id="paintBtn" class="btn"></button></div>
+    <div id="garMsg" class="small"></div>
+  </div>
+</div>
+
+<div id="pause" class="screen panel hidden">
+  <h2 id="pauseH"></h2>
+  <div class="row"><button id="resumeBtn" class="btn big"></button></div>
+  <div class="row"><button id="restartBtn" class="btn"></button><button id="quitBtn" class="btn"></button></div>
+  <div id="settingsBox"></div>
+  <div class="lbl" id="cheatH"></div>
+  <div class="row"><input id="cheatIn" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="cheatBtn" class="btn"></button></div>
+  <div id="cheatMsg" class="small"></div>
+  <details><summary id="codesH"></summary><div id="codeList" class="small"></div></details>
+  <div id="helpTxt" class="small"></div>
+</div>
+
+<div id="setScr" class="screen panel hidden">
+  <div class="phead"><button class="btn ghost backBtn"></button><h2 id="setH"></h2></div>
+  <div id="settingsBox2"></div>
+  <div id="helpTxt2" class="small"></div>
+</div>
+
+<div id="results" class="screen panel hidden">
+  <h2 id="resH"></h2><div id="resList"></div><div id="resMoney" class="tmoney"></div>
+  <div class="row"><button id="retryBtn" class="btn"></button><button id="contBtn" class="btn big"></button></div>
+</div>
+
+<div id="rotate" class="hidden"><div id="rotTxt"></div></div>
+<script type="module" src="game.min.js"></script>
+</body>
+</html>
