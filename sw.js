@@ -1,5 +1,8 @@
-const V = 'neon-bahia-491d631983';
+const V = 'neon-bahia-ce5fc6e565';
 const FILES = ['./', './apple-touch-icon.png', './game.min.js', './icon-192.png', './icon-512.png', './img/keyart.webp', './img/palm-bark.webp', './img/palm-frond.webp', './index.html', './manifest.json', './models/classic-coupe-lod1.glb', './models/delivery-van-lod2.glb', './models/hatchback-lod1.glb', './models/muscle-car-lod1.glb', './models/police-car-lod1.glb', './models/rally-car-lod1.glb', './models/supercar-lod2.glb', './models/suv-lod2.glb', './models/yellow-taxi-lod2.glb', './style.css', './vendor/basis/basis_transcoder.js', './vendor/basis/basis_transcoder.wasm'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
-self.addEventListener('fetch', e => { if (e.request.method !== 'GET') return; e.respondWith(caches.match(e.request, { ignoreSearch: true }).then(r => r || fetch(e.request).then(res => { if (res.ok && new URL(e.request.url).origin === location.origin) { const cp = res.clone(); caches.open(V).then(c => c.put(e.request, cp)); } return res; }).catch(() => caches.match('./')))); });
+self.addEventListener('fetch', e => { const r = e.request; if (r.method !== 'GET') return; const u = new URL(r.url); if (u.origin !== location.origin) return;
+  const fresh = r.mode === 'navigate' || /\.(js|css|json|html)$/.test(u.pathname) || u.pathname.endsWith('/');
+  if (fresh) { e.respondWith(fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; }).catch(() => caches.match(r, { ignoreSearch: true }).then(x => x || caches.match('./')))); return; }
+  e.respondWith(caches.match(r, { ignoreSearch: true }).then(x => x || fetch(r).then(res => { if (res.ok) { const cp = res.clone(); caches.open(V).then(c => c.put(r, cp)); } return res; }))); });

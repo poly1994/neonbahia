@@ -87,7 +87,39 @@ h2{margin:0;font-size:24px;font-style:italic;font-weight:900;letter-spacing:.04e
 #cheatIn{font:inherit;font-weight:800;letter-spacing:.1em;text-transform:uppercase;background:#0008;border:1.5px solid #ffffff40;border-radius:12px;color:#fff;padding:9px 12px;width:200px}
 details summary{cursor:pointer;font-size:13px;color:#ffd0f0}
 #resList .rr{display:flex;gap:12px;font-size:18px;font-weight:800;padding:6px 10px;border-radius:10px;background:#ffffff0d;margin-bottom:6px}#resList .rr.me{background:linear-gradient(90deg,#ff2d9566,#6a2cff44)}
-#rotate{position:fixed;inset:0;z-index:60;background:#0b0614;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;text-align:center;padding:20px}
-@media (orientation:portrait) and (pointer:coarse){#rotate.hidden{display:flex!important}}
+#rotate{position:fixed;left:50%;top:calc(46% );transform:translateX(-50%);z-index:30;background:#0b0614d9;border:1.5px solid #ffffff40;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:800;text-align:center;display:flex;gap:12px;align-items:center;max-width:88vw;box-shadow:0 0 18px #ff2d9566}#rotate b{padding:2px 6px;opacity:.8}
+#errBox{position:fixed;left:10px;right:10px;bottom:10px;z-index:99;background:#300a;border:1.5px solid #ff5c7a;border-radius:12px;padding:10px 12px;font:12px/1.35 ui-monospace,Menlo,monospace;color:#ffd0d8;max-height:40%;overflow:auto;white-space:pre-wrap;-webkit-user-select:text;user-select:text}
 @media (max-height:380px){.btn.big{font-size:17px;padding:10px 18px}#bL,#bR{width:74px;height:74px}#bR{left:calc(100px + env(safe-area-inset-left))}#bGas{width:80px;height:80px}#bBrake{width:64px;height:64px;right:calc(106px + env(safe-area-inset-right))}#bNitro{width:62px;height:62px;bottom:calc(106px + env(safe-area-inset-bottom))}#kmh{font-size:38px}}
 @media (max-height:440px){#carInfo{gap:5px;padding:9px 11px;width:290px;top:58px;bottom:8px}#carList{top:58px;bottom:8px;width:165px;gap:5px}.ci{padding:6px 10px;font-size:13px}#carName{font-size:18px}#swatches{grid-template-columns:repeat(12,1fr);gap:3px}.sw{border-width:1.5px}#carInfo .btn{padding:8px 14px;font-size:15px}.gbtns{display:flex;gap:6px}.gbtns .btn{flex:1}}
+
+/* ===== vertical (iPhone de pie): todo jugable ===== */
+@media (orientation:portrait){
+ #key{object-position:68% 50%}
+ .shade{background:linear-gradient(0deg,#07030ffa 0%,#07030fd9 38%,#07030f33 62%,#07030f00 80%),linear-gradient(180deg,#07030fcc 0%,#07030f00 28%)}
+ .tcol{width:100%;right:0;top:0;bottom:0;padding:calc(34px + env(safe-area-inset-top)) 22px calc(28px + env(safe-area-inset-bottom)) 22px;justify-content:space-between;align-items:stretch}
+ .tcol .logo{align-items:flex-start}.logo .l1{font-size:clamp(54px,11vw,92px)}.logo .l2{font-size:clamp(62px,13vw,108px)}
+ .tcol>.sub{margin-top:-6px}
+ .tcol>.btn.big,.tcol>.row,.tcol>.tmoney,.tcol>.small{margin-top:0}
+ .tcol .row{flex-wrap:nowrap}.tcol .row .btn{flex:1;padding:12px 6px;font-size:14px}
+ .btn.big{font-size:21px;padding:16px 24px}
+ .panel{padding-top:calc(18px + env(safe-area-inset-top))}
+ .card{flex-basis:100%}.card.wide{flex-basis:100%}
+ #mini{width:92px;height:92px}#pauseBtn{width:40px;height:40px}
+ #tc{top:calc(112px + env(safe-area-inset-top))}#raceInfo{font-size:15px}#raceInfo .p{font-size:26px}
+ #tl{top:calc(8px + env(safe-area-inset-top))}#money{font-size:20px}
+ #speedo{bottom:calc(128px + env(safe-area-inset-bottom))}#kmh{font-size:40px}#nbar{width:140px}
+ #msg{top:26%;font-size:clamp(40px,16vw,80px)}#toast{top:20%;font-size:17px}
+ #bL,#bR{width:78px;height:78px;bottom:calc(22px + env(safe-area-inset-bottom))}
+ #bL{left:calc(12px + env(safe-area-inset-left))}#bR{left:calc(98px + env(safe-area-inset-left))}
+ #bGas{width:92px;height:92px;right:calc(12px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom))}
+ #bBrake{width:68px;height:68px;right:calc(112px + env(safe-area-inset-right));bottom:calc(22px + env(safe-area-inset-bottom))}
+ #bNitro{width:68px;height:68px;right:calc(24px + env(safe-area-inset-right));bottom:calc(122px + env(safe-area-inset-bottom))}
+ #garage .phead{right:12px}
+ #carList{left:10px;right:10px;top:calc(60px + env(safe-area-inset-top));bottom:auto;width:auto;flex-direction:row;overflow-x:auto;overflow-y:hidden;padding-bottom:4px}
+ .ci{flex:0 0 auto;min-width:104px}
+ #carInfo{left:10px;right:10px;width:auto;top:auto;bottom:calc(10px + env(safe-area-inset-bottom));max-height:48%;padding:11px 13px}
+ #swatches{grid-template-columns:repeat(6,1fr);gap:6px}
+ .sw{max-width:40px;justify-self:center;width:100%}
+ #rotate{top:calc(160px + env(safe-area-inset-top));bottom:auto}
+}
+@media (orientation:portrait) and (max-width:380px){#bL,#bR{width:70px;height:70px}#bR{left:calc(88px + env(safe-area-inset-left))}#bGas{width:84px;height:84px}#bBrake{width:62px;height:62px;right:calc(104px + env(safe-area-inset-right))}}
